@@ -18,7 +18,7 @@ return (
         onChange={(e) => setInputValue(e.target.value)}
       />
 
-      <button  className= "flex items-center justify-center bg-gradient-to-r from-red-200 to-red-400 text-white  border border-gray-300 rounded-b-md m-2 p-2 w-24 " 
+      <button  className= "flex items-center justify-center bg-gradient-to-r from-red-200 to-red-400 text-white  border border-gray-300 rounded-b-md m-2 p-2 w-24 font-extrabold  " 
         onClick={handleAddTask}
       >
         Add   </button>
