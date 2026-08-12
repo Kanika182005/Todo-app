@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useState , useEffect} from 'react';
 import Input_box from './components/Input_box';
 import './App.css';
 
@@ -7,8 +7,25 @@ const [tasks, setTasks] = useState([]);
 const [isChecked, setIsChecked] = useState(false);
 const AddTask = (task) => {
   setTasks([...tasks, {text: task, isChecked:false}]);
-  console.log(tasks);
+  
 };
+
+
+useEffect(() => {
+  fetch('https://dummyjson.com/todos')
+    .then(response => response.json())
+    .then(data => {
+      const initialTasks = data.todos.slice(0, 7).map(item => ({
+        text: item.todo,
+        isChecked: item.completed
+      }));
+      setTasks(initialTasks);
+    })
+    .catch(error => console.error('Error fetching tasks:', error));
+}, []);
+
+
+
 return (
 
     <>
@@ -24,7 +41,7 @@ return (
 
 
       {tasks.map((task, index) => (
-        <div key={index} className="flex items-center justify-center bg-gradient-to-r from-red-200 to-red-400 text-white  border border-gray-300 rounded-b-md m-2 p-2 h-14 w-100 text-2xl font-extrabold " 
+        <div key={index} className="flex items-center justify-center bg-gradient-to-r from-red-200 to-red-400 text-white  border border-gray-300 rounded-b-md m-2 p-2 h-14 w-200 text-2xl font-extrabold " 
       
         >
       <input className ="flex-start w-8 h-8 m-2"
